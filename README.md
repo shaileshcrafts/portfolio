@@ -1,55 +1,40 @@
-# macOS Finder Portfolio Desktop
+# Portfolio
 
-A static, GitHub Pages-ready portfolio interface inspired by macOS Finder.
+Shailesh Jaiswal's portfolio: a macOS-style desktop with every video laid out on a timeline you can scrub.
+Live at https://shaileshcrafts.github.io/portfolio/
 
-## Playing videos (important)
+It is a static site. There is no build step: change a file, push to `main`, and GitHub Pages updates in a minute or so.
 
-YouTube refuses to embed videos in a page opened straight from disk (`file:///C:/...`) and shows **Error 153**. Pick either:
+## Add or change a video
 
-- **Preview locally:** double-click `run-local.bat` (Windows) or `run-local.command` (Mac). It needs Python and opens `http://localhost:8000`.
-- **Publish:** upload the folder to GitHub Pages (or any host). Videos play in-page there.
+Open `data.js`. Copy a line in `videos`, paste the YouTube id, and set the title and length in seconds:
 
-If the page is opened as a file, every player shows a "Watch on YouTube" card instead of an error.
+```js
+{ id: 'f6yCZayRz48', title: 'Kaido AI', group: 'saas', seconds: 33 },
+```
 
-## What's included
+Add `vertical: true` for Shorts. The order in the file is the order inside each group on the timeline, and the first video plays first.
+Contact details, resources, tools and folder names are in the same file.
 
-- **Camera** window in the centre, styled to match the light Finder theme. It autoplays the featured YouTube video (`f6yCZayRz48`) muted and looping. Anyone can pause/play (centre button) and turn sound on/off (left button). Closing it leaves the Camera app icon on the desktop.
-- **Projects / Resources / SSD** open Finder windows with the categories under Favorites.
-- **Search works everywhere.** The magnifier (or Ctrl/Cmd+F) searches all folders, videos, resources, apps and notes at once, grouped by type. Clicking a folder result jumps into it.
-- **Open as many videos as you like.** Every video opens in its own player window (Shorts open in a tall window). Windows cascade, can be dragged, minimized to a tray, maximized, and closed with the red dot, Back, or Esc. Re-opening a video that is already open just focuses it.
-- **Notes** is laid out like `assets/reference/notes-window-reference.svg` (folders | note list | note). The **About Me** note recreates the supplied folded poster (`assets/reference/about-poster-reference.png`): white sheet, giant black numerals (years, SaaS companies, videos, tools), staggered photo and text blocks, using the artwork in `assets/about/`. Edit `aboutProfile` in `script.js` to change the bio, stats and contact details.
-- Desktop icons can be dragged; positions are remembered in the browser.
+## Preview on your computer
 
-## Project links
+YouTube refuses to play inside a page opened straight from disk, so run a small server in this folder:
 
-Each folder keeps every video ever added; the same video is only kept once per folder. Edit `rawProjectGroups` in `script.js` and add a URL to the end of a folder's `urls` list to add a video (titles are numbered automatically).
+```
+python -m http.server 8000
+```
 
-- **SAAS:** TkP1ke5_JNQ, f6yCZayRz48, CrPp8tKF6OM, _H1V_izM5O4
-- **Short Form:** VAPHMOwsGuM, oYqnqw9oGW4, yscOse1xhrs, ttOXtL8eFMA, ufyC5VimXZE, ABLsaHyX8UQ
-- **Long Form:** xPr14CMHeVI, p4alG8td2qY
-- **Talking Head:** p4alG8td2qY plus Short Form videos ufyC5VimXZE and ttOXtL8eFMA
+Then open http://localhost:8000.
 
-## Resources links
+## Files
 
-- Project Files: `https://drive.google.com/drive/folders/1cwCtAw6xMDadTvah-BLzW03CIXIszWfC?usp=sharing`
-- Plugins: `https://drive.google.com/drive/folders/1_jihAIffgAkcigmTzPjWU1ubIQ8XUDtO?usp=sharing`
-- Others: `https://drive.google.com/drive/folders/1SgXy3nJHU5i8Hevewdff-3PmBARQQDSq?usp=sharing`
+| File | What it does |
+|---|---|
+| `data.js` | Videos, links, contact details |
+| `index.html` | Page structure |
+| `styles.css`, `about.css` | Desktop and windows; the About page |
+| `script.js` | Timeline, windows, search |
+| `assets/og.jpg` | Picture shown when the link is shared |
 
-## Font setup
-
-`styles.css` is configured for SF Pro Display Regular, Medium and Bold. To self-host the font files, copy these three OTF files from your own SF Pro Display archive into `assets/fonts/`:
-
-- `SFPRODISPLAYREGULAR.OTF`
-- `SFPRODISPLAYMEDIUM.OTF`
-- `SFPRODISPLAYBOLD.OTF`
-
-The project includes `assets/fonts/README.txt` with the same instructions. Until the files are present, it uses the platform sans-serif fallback or an already-installed local copy of SF Pro Display.
-
-## Publish with GitHub Pages
-
-1. Create a GitHub repository.
-2. Upload the contents of this folder so `index.html` is at the repository root.
-3. Open **Settings → Pages**.
-4. Select **Deploy from a branch**, choose `main` and `/ (root)`, then save.
-
-No build step or framework is required.
+The font is [Inter](https://rsms.me/inter/) (SIL Open Font License, `assets/fonts/INTER-LICENSE.txt`). Apple's SF Pro is used instead on devices that have it.
+The previous version of the site is on the `old-version` branch.
