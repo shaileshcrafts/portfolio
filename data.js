@@ -9,8 +9,8 @@ window.PORTFOLIO = {
   profile: {
     name: 'Shailesh Jaiswal',
     role: 'Motion designer & video editor',
-    email: 'shaileshcarfts@gmail.com',
-    instagram: 'shaileshcarfts',
+    email: 'shaileshcrafts@gmail.com',
+    instagram: 'shaileshcrafts',
     youtube: 'https://www.youtube.com/channel/UCJogrKY2hWwGfL6Rzy9odLw',
     timeZone: 'Asia/Kolkata',
     place: 'India'
